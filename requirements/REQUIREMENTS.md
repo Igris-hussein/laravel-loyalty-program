@@ -210,6 +210,8 @@ Deliver a secure, well-documented RESTful API built with Laravel that enables:
 - **users ↔ tiers:** Many-to-One — many users belong to one tier; a tier has many users
 - **users ↔ transactions:** One-to-Many — a user has many transactions; each transaction belongs to one user
 - **users ↔ rewards:** Many-to-Many through `reward_user` — a user can redeem many rewards; a reward can be redeemed by many users
+- 
+<img width="1780" height="2830" alt="ERD-diagram png" src="https://github.com/user-attachments/assets/84b18015-8cf6-4ace-a386-14bc8ac6c697" />
 
 > **ERD note:** The `reward_user` pivot carries additional payload columns (`status`, `redeemed_at`, `fulfilled_at`) making it an associative entity, not a simple junction table.
 
