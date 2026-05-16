@@ -24,6 +24,7 @@ class User extends Authenticatable
         'lifetime_points',
         'tier_id',
         'is_admin',
+        'last_activity_at',
     ];
 
     protected $hidden = [
@@ -39,6 +40,7 @@ class User extends Authenticatable
             'is_admin' => 'boolean',
             'points_balance' => 'integer',
             'lifetime_points' => 'integer',
+            'last_activity_at' => 'datetime',
         ];
     }
 

@@ -21,5 +21,6 @@ class TransactionObserver
         $user->increment('lifetime_points', $transaction->points_earned);
         $user->refresh();
         $user->upgradeTier();
+        $user->forceFill(['last_activity_at' => now()])->saveQuietly();
     }
 }

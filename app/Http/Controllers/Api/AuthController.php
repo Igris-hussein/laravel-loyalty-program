@@ -25,6 +25,7 @@ class AuthController extends Controller
             'email' => $request->validated('email'),
             'password' => $request->validated('password'),
             'tier_id' => $bronze->id,
+            'last_activity_at' => now(),
         ]);
 
         $user->load('tier');
@@ -48,6 +49,9 @@ class AuthController extends Controller
 
         $user->tokens()->delete();
         $user->load('tier');
+        
+        $user->forceFill(['last_activity_at' => now()])->saveQuietly();
+
         $token = $user->createToken('auth')->plainTextToken;
 
         return ApiResponse::success([
