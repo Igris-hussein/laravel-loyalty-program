@@ -13,7 +13,7 @@ class ExpireInactiveUsers extends Command
      *
      * @var string
      */
-    protected $signature = 'users:expire-tiers';
+    protected $signature = 'users:expire-tiers {duration?} {unit?}';
 
     /**
      * The console command description.
@@ -27,10 +27,19 @@ class ExpireInactiveUsers extends Command
      */
     public function handle()
     {
-        $months = (int) env('HARD_EXPIRY_MONTHS', 6);
-        $threshold = Carbon::now()->subMonths($months);
+        $duration = (int) ($this->argument('duration') ?? env('HARD_EXPIRY_MONTHS', 6));
+        $unit = $this->argument('unit') ?? 'months';
 
-        $this->info("Looking for users inactive since {$threshold->toDateString()}...");
+        $threshold = Carbon::now();
+        if ($unit === 'minutes') {
+            $threshold->subMinutes($duration);
+        } elseif ($unit === 'hours') {
+            $threshold->subHours($duration);
+        } else {
+            $threshold->subMonths($duration);
+        }
+
+        $this->info("Looking for users inactive since {$threshold->toDateTimeString()}...");
 
         $users = User::query()
             ->where(function ($query) use ($threshold) {

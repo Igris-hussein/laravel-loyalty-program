@@ -4,7 +4,13 @@
 @section('heading', 'Dashboard')
 
 @section('content')
-    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    @if(session('success'))
+        <div class="mb-4 rounded bg-green-100 p-4 text-green-700 shadow-sm">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <div class="rounded border border-slate-200 bg-white p-4 shadow-sm">
             <div class="text-xs uppercase tracking-wide text-slate-500">Total users</div>
             <div class="mt-2 text-2xl font-semibold">{{ $stats['total_users'] }}</div>
@@ -20,6 +26,24 @@
         <div class="rounded border border-slate-200 bg-white p-4 shadow-sm">
             <div class="text-xs uppercase tracking-wide text-slate-500">Pending redemptions</div>
             <div class="mt-2 text-2xl font-semibold">{{ $stats['pending_redemptions'] }}</div>
+        </div>
+        <div class="rounded border border-slate-200 bg-white p-4 shadow-sm flex flex-col justify-between">
+            <div>
+                <div class="text-xs uppercase tracking-wide text-slate-500">Inactive Users ({{ env('HARD_EXPIRY_MONTHS', 6) }}mo default)</div>
+                <div class="mt-2 text-2xl font-semibold">{{ $stats['inactive_users'] }}</div>
+            </div>
+            <form action="{{ route('admin.dashboard.expire-tiers') }}" method="POST" class="mt-4 flex items-center gap-2">
+                @csrf
+                <input type="number" name="duration" value="{{ env('HARD_EXPIRY_MONTHS', 6) }}" min="1" class="w-16 rounded border border-slate-300 px-2 py-1 text-xs shadow-sm" required>
+                <select name="unit" class="rounded border border-slate-300 px-2 py-1 text-xs shadow-sm">
+                    <option value="months" selected>months</option>
+                    <option value="hours">hours</option>
+                    <option value="minutes">minutes</option>
+                </select>
+                <button type="submit" class="rounded bg-red-600 px-3 py-1 text-xs text-white transition hover:bg-red-700" onclick="return confirm('Are you sure you want to run expiry with this threshold?')">
+                    Run Expiry
+                </button>
+            </form>
         </div>
     </div>
 
